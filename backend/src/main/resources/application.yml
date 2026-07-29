@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: qanoun-api
+
+  profiles:
+    active: dev
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:qanoun-ma-jwt-secret-key-256-bits-long-for-development-only}
+  expiration-ms: 86400000  # 24 hours
