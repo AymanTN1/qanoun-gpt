@@ -123,7 +123,7 @@ export default function FAQPage() {
 
           {/* Accordion */}
           <AnimatedSection delay={0.2}>
-            <Accordion type="single" collapsible className="space-y-3">
+            <Accordion className="space-y-3">
               {filtered.map((item, index) => (
                 <AccordionItem
                   key={index}

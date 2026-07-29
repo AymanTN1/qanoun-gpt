@@ -77,23 +77,27 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon" className={textColor}>
-              <Menu className="h-6 w-6" />
-              <span className="sr-only">Menu</span>
-            </Button>
-          </SheetTrigger>
+          <SheetTrigger
+            render={
+              <Button variant="ghost" size="icon" className={`md:hidden ${textColor}`}>
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Menu</span>
+              </Button>
+            }
+          />
           <SheetContent side="right" className="w-80 bg-navy-900 border-navy-700 p-0">
             <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
             <div className="flex flex-col h-full">
               {/* Mobile Header */}
               <div className="flex items-center justify-between p-6 border-b border-navy-700">
                 <Logo variant="light" size="sm" />
-                <SheetClose asChild>
-                  <Button variant="ghost" size="icon" className="text-white hover:bg-navy-700">
-                    <X className="h-5 w-5" />
-                  </Button>
-                </SheetClose>
+                <SheetClose
+                  render={
+                    <Button variant="ghost" size="icon" className="text-white hover:bg-navy-700">
+                      <X className="h-5 w-5" />
+                    </Button>
+                  }
+                />
               </div>
 
               {/* Mobile Links */}
