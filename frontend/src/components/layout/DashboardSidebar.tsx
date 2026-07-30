@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const sidebarLinks = [
   { href: "/dashboard", label: "Tableau de bord", icon: LayoutDashboard },
-  { href: "/dashboard/consultations", label: "Mes Consultations", icon: History },
+  { href: "/dashboard/consultation", label: "Nouvelle Consultation", icon: MessageSquare, highlight: true },
   { href: "/dashboard/profile", label: "Mon Profil", icon: User },
 ];
 
@@ -35,7 +35,7 @@ export function DashboardSidebar({ onLogout }: DashboardSidebarProps) {
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1">
         {sidebarLinks.map((link) => {
-          const isActive = pathname === link.href;
+          const isActive = pathname === link.href || pathname.startsWith(link.href + "/");
           return (
             <Link
               key={link.href}
@@ -43,6 +43,8 @@ export function DashboardSidebar({ onLogout }: DashboardSidebarProps) {
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                 isActive
                   ? "bg-gold-500/10 text-gold-400 border border-gold-500/20"
+                  : link.highlight
+                  ? "text-gold-400 bg-gold-500/10 border border-gold-500/20 hover:bg-gold-500/20"
                   : "text-white/60 hover:text-white hover:bg-navy-800"
               }`}
             >
@@ -53,17 +55,7 @@ export function DashboardSidebar({ onLogout }: DashboardSidebarProps) {
           );
         })}
 
-        {/* Future: New Consultation CTA */}
-        <div className="pt-4">
-          <Button
-            disabled
-            className="w-full bg-gold-500/20 text-gold-400 border border-gold-500/20 hover:bg-gold-500/30 font-medium opacity-60 cursor-not-allowed"
-          >
-            <MessageSquare className="h-4 w-4 mr-2" />
-            Nouvelle Consultation
-          </Button>
-          <p className="text-[11px] text-white/30 text-center mt-2">Bientôt disponible</p>
-        </div>
+
       </nav>
 
       {/* Logout */}

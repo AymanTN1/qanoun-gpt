@@ -103,29 +103,32 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        {/* Coming Soon: New Consultation */}
-        <Card className="mb-8 bg-gradient-hero text-white border-0 overflow-hidden relative">
+        {/* New Consultation CTA */}
+        <Card className="mb-8 bg-gradient-hero text-white border-0 overflow-hidden relative shadow-lg shadow-navy-900/10">
           <div className="absolute inset-0 opacity-[0.03]"
             style={{
               backgroundImage: `radial-gradient(circle, rgba(212,168,83,0.5) 1px, transparent 1px)`,
               backgroundSize: '30px 30px',
             }}
           />
+          <div className="absolute -right-10 -top-10 w-40 h-40 bg-gold-500/20 rounded-full blur-3xl pointer-events-none" />
           <CardContent className="p-6 sm:p-8 relative z-10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <Badge className="bg-gold-500/20 text-gold-300 border-0 mb-3">Bientôt</Badge>
-                <h3 className="text-xl font-heading font-bold mb-2">
-                  Consultation IA — En cours de développement
+                <Badge className="bg-gold-500/20 text-gold-300 border-0 mb-3 hover:bg-gold-500/30 transition-colors cursor-default">Nouvelle interface</Badge>
+                <h3 className="text-xl sm:text-2xl font-heading font-bold mb-2">
+                  Démarrer une consultation IA
                 </h3>
-                <p className="text-white/50 text-sm">
-                  Le moteur RAG multi-agents est en cours d&apos;intégration. Posez bientôt vos questions juridiques directement ici.
+                <p className="text-white/70 text-sm max-w-lg">
+                  Posez vos questions juridiques en Darija, Arabe ou Français. Notre IA analyse la législation marocaine pour vous répondre instantanément.
                 </p>
               </div>
-              <Button disabled className="bg-gold-500/30 text-gold-300 border border-gold-500/30 cursor-not-allowed whitespace-nowrap">
-                <MessageSquare className="h-4 w-4 mr-2" />
-                Nouvelle Consultation
-              </Button>
+              <Link href="/dashboard/consultation" className="shrink-0">
+                <Button className="bg-gold-500 hover:bg-gold-600 text-white border-0 shadow-md transition-all group">
+                  <MessageSquare className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
+                  Démarrer
+                </Button>
+              </Link>
             </div>
           </CardContent>
         </Card>
